@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Беломытцева Екатерина | Бухгалтер</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --accent-light: #ff6b6b;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --gray: #7f8c8d;
+            --light-gray: #bdc3c7;
+            --gradient-primary: linear-gradient(135deg, #3498db, #2c3e50);
+            --gradient-accent: linear-gradient(135deg, #ff6b6b, #e74c3c);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.15);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Заголовок с градиентом и прозрачностью */
+        .header {
+            background: var(--gradient-primary);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            color: white;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to right, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            pointer-events: none;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        
+        .name-title h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .name-title h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            min-width: 300px;
+            margin-top: 1rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+        
+        .contact-item i {
+            width: 24px;
+            margin-right: 12px;
+            color: var(--light);
+        }
+        
+        .highlight {
+            color: #ffdd59;
+            font-weight: 600;
+        }
+        
+        /* Основной контент */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Карточки */
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .card.accent {
+            border-left-color: var(--accent);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .card-title {
+            font-size: 1.6rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .accent .card-title i {
+            color: var(--accent);
+        }
+        
+        /* Карточки навыков с анимацией */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .skill-card {
+            background: var(--light);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            cursor: default;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .skill-card:hover {
+            background: var(--gradient-accent);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(231, 76, 60, 0.2);
+        }
+        
+        .skill-card i {
+            margin-right: 8px;
+        }
+        
+        /* Блоки опыта работы */
+        .experience-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .experience-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+        }
+        
+        .experience-period {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .company {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .position {
+            color: var(--accent);
+            font-weight: 500;
+            margin: 0.3rem 0;
+        }
+        
+        .industry {
+            color: var(--gray);
+            font-style: italic;
+            margin-bottom: 0.8rem;
+        }
+        
+        .responsibilities {
+            list-style-type: none;
+        }
+        
+        .responsibilities li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .responsibilities li:before {
+            content: "•";
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Сетка инструментов в виде тегов */
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        
+        .tool-tag {
+            background: var(--light);
+            padding: 0.7rem 1.2rem;
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+        }
+        
+        .tool-tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+        
+        /* Блок кейсов */
+        .case-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--secondary);
+            transition: var(--transition);
+        }
+        
+        .case-item:hover {
+            background: #edf2f7;
+            transform: translateX(5px);
+        }
+        
+        .case-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .case-title i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        /* Образование и курсы */
+        .education-item {
+            display: flex;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed var(--light-gray);
+        }
+        
+        .education-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .education-year {
+            background: var(--gradient-primary);
+            color: white;
+            min-width: 80px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius);
+            font-weight: 600;
+            margin-right: 1.2rem;
+        }
+        
+        /* Языки */
+        .language-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            background: #f8f9fa;
+            border-radius: var(--radius);
+        }
+        
+        .language-name {
+            font-weight: 500;
+        }
+        
+        .language-level {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        /* Дополнительная информация */
+        .personal-qualities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        
+        .quality-tag {
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* Футер */
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .update-date {
+            background: var(--light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .contact-info {
+                width: 100%;
+                margin-top: 1.5rem;
+            }
+            
+            .name-title h1 {
+                font-size: 2.2rem;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .experience-header {
+                flex-direction: column;
+            }
+            
+            .experience-period {
+                align-self: flex-start;
+                margin-top: 0.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header {
+                padding: 1.5rem;
+            }
+            
+            .skill-card, .tool-tag {
+                font-size: 0.85rem;
+                padding: 0.7rem 1rem;
+            }
+            
+            .card-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Заголовок с градиентом -->
+    <header class="header">
+        <div class="header-content">
+            <div class="name-title">
+                <h1>Беломытцева Екатерина</h1>
+                <h2>Старший бухгалтер / Бухгалтер (удаленно)</h2>
+                <p>Женщина, 38 лет, родилась 23 мая 1987</p>
+            </div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+7 (921) 573-24-46</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span><span class="highlight">89215732446@mail.ru</span> — предпочитаемый способ связи</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Санкт-Петербург</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-passport"></i>
+                    <span>Гражданство: Россия, есть разрешение на работу: Россия</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-suitcase"></i>
+                    <span>Готова к переезду, готова к командировкам</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <!-- Левая колонка -->
+        <div class="left-column">
+            <!-- Карточка желаемой позиции -->
+            <section class="card accent">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-bullseye"></i> Желаемая должность</h3>
+                </div>
+                <div class="desired-position">
+                    <h4>Бухгалтер (удаленно)</h4>
+                    <p><strong>Специализации:</strong> Бухгалтер</p>
+                    <p><strong>Тип занятости:</strong> частичная занятость, проектная работа/разовое задание</p>
+                    <p><strong>Формат работы:</strong> удалённо</p>
+                    <p><strong>Желательное время в пути до работы:</strong> не имеет значения</p>
+                </div>
+            </section>
+            
+            <!-- Карточка опыта работы -->
+            <section class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-briefcase"></i> Опыт работы <span style="color: var(--accent); font-size: 1.2rem;">17 лет 10 месяцев</span></h3>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <div class="company">ООО КРИОСТАР РУС</div>
+                            <div class="position">Бухгалтер (единственный)</div>
+                            <div class="industry">Нефть и газ • Переработка газа • ГСМ, топливо • Транспортировка, хранение газа</div>
+                        </div>
+                        <div class="experience-period">Декабрь 2017 — настоящее время (8 лет 3 месяца)</div>
+                    </div>
+                    <ul class="responsibilities">
+                        <li>Полное ведение бухучёта компании</li>
+                        <li>Банк (рублевый, валютный); авансовые отчеты</li>
+                        <li>Учет ТМЦ (спецодежда, инвентарь, материалы, сырье)</li>
+                        <li>Учет ОС (строительство, модернизация)</li>
+                        <li>ВЭД импорт/экспорт (ПС; товары, услуги), займы</li>
+                        <li>Подтверждение 0 ставки НДС</li>
+                        <li>Реализация (отгрузочные документы, инвентаризация)</li>
+                        <li>Учет ГСМ; взаимодействие с поставщиками, акты сверки взаиморасчетов</li>
+                        <li>Расчёт зарплаты, отпускных и пр.</li>
+                        <li>Работа с договорами (проверка, согласование, оценка рисков)</li>
+                        <li>Разработка и внедрение внутренних регламентов</li>
+                        <li>Успешное прохождение налоговых проверок</li>
+                    </ul>
+                </div>
+                
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <div class="company">Сериопласт Рус ООО</div>
+                            <div class="position">Старший бухгалтер</div>
+                            <div class="industry">Товары народного потребления • Посуда, свет, товары для дома (производство)</div>
+                        </div>
+                        <div class="experience-period">Июнь 2015 — Декабрь 2017 (2 года 7 месяцев)</div>
+                    </div>
+                    <p>Итальянский завод по производству пластиковой тары.</p>
+                    <ul class="responsibilities">
+                        <li>Банк (рублевый, валютный); авансовые отчеты</li>
+                        <li>Учет ТМЦ (спецодежда, инвентарь, материалы, сырье)</li>
+                        <li>Учет ОС (строительство, модернизация)</li>
+                        <li>ВЭД импорт/экспорт (ПС; товары, услуги), займы</li>
+                        <li>Подтверждение 0 ставки НДС</li>
+                        <li>Реализация (отгрузочные документы, инвентаризация)</li>
+                        <li>Учет ГСМ; взаимодействие с поставщиками, акты сверки взаиморасчетов</li>
+                    </ul>
+                </div>
+                
+                <!-- Другие места работы можно добавить аналогично -->
+                
+            </section>
+            
+            <!-- Кейсы (примеры работ) -->
+            <section class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-folder-open"></i> Примеры кейсов</h3>
+                </div>
+                
+                <div class="case-item">
+                    <div class="case-title"><i class="fas fa-check-circle"></i> Оптимизация бухгалтерских процессов</div>
+                    <p>Разработала и внедрила внутренние регламенты, что сократило время обработки документов на 30% и уменьшило количество ошибок.</p>
+                </div>
+                
+                <div class="case-item">
+                    <div class="case-title"><i class="fas fa-check-circle"></i> Налоговые проверки</div>
+                    <p>Успешное прохождение налоговых проверок в нескольких компаниях, включая предприятия с ВЭД и подтверждением 0 ставки НДС.</p>
+                </div>
+                
+                <div class="case-item">
+                    <div class="case-title"><i class="fas fa-check-circle"></i> Автоматизация учета</div>
+                    <p>Написание ТЗ для программистов по выгрузке и сверке данных между Ultima и 1С, что позволило оптимизировать работу с большими объемами данных.</p>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Правая колонка -->
+        <div class="right-column">
+            <!-- Навыки -->
+            <section class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-star"></i> Навыки</h3>
+                </div>
+                <div class="skills-container">
+                    <div class="skill-card"><i class="fas fa-calculator"></i> 1С: Бухгалтерия</div>
+                    <div class="skill-card"><i class="fas fa-users-cog"></i> 1С: Зарплата и управление персоналом</div>
+                    <div class="skill-card"><i class="fas fa-file-contract"></i> Договорная работа</div>
+                    <div class="skill-card"><i class="fas fa-globe"></i> ВЭД</div>
+                    <div class="skill-card"><i class="fas fa-chart-line"></i> P&L</div>
+                    <div class="skill-card"><i class="fas fa-chart-bar"></i> Финансовый анализ</div>
+                    <div class="skill-card"><i class="fas fa-balance-scale"></i> МСФО</div>
+                    <div class="skill-card"><i class="fas fa-file-excel"></i> MS Excel (Advanced)</div>
+                    <div class="skill-card"><i class="fas fa-landmark"></i> Статистическая отчетность</div>
+                </div>
+            </section>
+            
+            <!-- Инструменты -->
+            <section class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-tools"></i> Инструменты</h3>
+                </div>
+                <div class="tools-grid">
+                    <div class="tool-tag">Ultima</div>
+                    <div class="tool-tag">ORACLE</div>
+                    <div class="tool-tag">SCALA</div>
+                    <div class="tool-tag">Консультант плюс</div>
+                    <div class="tool-tag">1С: Бухгалтерия</div>
+                    <div class="tool-tag">Гарант плюс</div>
+                    <div class="tool-tag">Контур-Экстерн</div>
+                    <div class="tool-tag">1С: Зарплата и управление персоналом</div>
+                    <div class="tool-tag">MS Excel</div>
+                </div>
+            </section>
+            
+            <!-- Образование -->
+            <section class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-graduation-cap"></i> Образование</h3>
+                </div>
+                
+                <div class="education-item">
+                    <div class="education-year">2010</div>
+                    <div>
+                        <div><strong>СПбГГИ</strong></div>
+                        <div>Экономика, Финансы и кредит</div>
+                        <div>Высшее образование</div>
+                    </div>
+                </div>
+                
+                <div class="education-item">
+                    <div class="education-year">2018</div>
+                    <div>
+                        <div><strong>ФИНЭК (ИПБ России)</strong></div>
+                        <div>Аттестат Профессионального Бухгалтера</div>
+                        <div>Действительный член ИПБ России</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Языки -->
+            <section class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-language"></i> Знание языков</h3>
+                </div>
+                
+                <div class="language-item">
+                    <div class="language-name">Русский</div>
+                    <div class="language-level">Родной</div>
+                </div>
+                
+                <div class="language-item">
+                    <div class="language-name">Английский</div>
+                    <div class="language-level">B1 — Средний</div>
+                </div>
+                
+                <div class="language-item">
+                    <div class="language-name">Французский</div>
+                    <div class="language-level">B2 — Средне-продвинутый</div>
+                </div>
+            </section>
+            
+            <!-- Дополнительная информация -->
+            <section class="card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-user-circle"></i> Обо мне</h3>
+                </div>
+                <p>Личные качества: высокие организаторские навыки, аккуратность, коммуникабельность, быстрообучаемость, упорство, усидчивость, стремление развиваться, скрупулёзность.</p>
+                
+                <div class="personal-qualities">
+                    <div class="quality-tag">Активная жизненная позиция</div>
+                    <div class="quality-tag">Повышенная ответственность</div>
+                    <div class="quality-tag">Порядочность</div>
+                    <div class="quality-tag">Позитивный настрой</div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <p><i class="fas fa-car"></i> <strong>Опыт вождения:</strong> Имеется собственный автомобиль, права категории B</p>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- Футер -->
+    <footer class="footer">
+        <p>Резюме обновлено 17 января 2022 в 22:12</p>
+        <div class="update-date">Актуальное резюме</div>
+    </footer>
+</body>
+</html>
